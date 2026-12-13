@@ -2,7 +2,7 @@
 
 Nothing reaches the user's screens (works over RDP too). Shared by the probe
 and the conformance harness."""
-import ctypes, ctypes.wintypes as W, subprocess, time
+import ctypes, ctypes.wintypes as W, os, subprocess, time
 u = ctypes.WinDLL('user32', use_last_error=True)
 k = ctypes.WinDLL('kernel32', use_last_error=True)
 EnumProc = ctypes.WINFUNCTYPE(W.BOOL, W.HWND, W.LPARAM)
@@ -99,7 +99,11 @@ def wait(fn, what, timeout=30):
 
 
 def snap(h, path):
-    """PrintWindow into a PNG (works on the hidden desktop)."""
+    """PrintWindow into a PNG. Refused on the hidden desktop unless HIDDENRUN_SHOTS=1:
+    there it can read the physical screen (the user's own windows); set it only on a test box/VM."""
+    if os.environ.get('HIDDENRUN_SHOTS') != '1':
+        print('[shot] refused: hidden-desktop PrintWindow can leak the real screen; set HIDDENRUN_SHOTS=1 on a test box')
+        return
     from PIL import Image
     r = W.RECT(); u.GetWindowRect(h, ctypes.byref(r)); w, hh = r.right - r.left, r.bottom - r.top
     g = ctypes.windll.gdi32
