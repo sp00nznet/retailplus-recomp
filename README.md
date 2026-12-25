@@ -16,9 +16,7 @@ fixes this program needed).
 
 ## Getting Started
 
-You need **your own copy**: the `Rp_lite.exe` shareware installer (Tucows
-341566; the Internet Archive has it as
-`tucows_341566_Retail_Plus_Lite_POS_Software`), or a folder holding
+You need **your own copy**: the `Rp_lite.exe` shareware installer, or a folder holding
 `PLUSLITE.EXE`. Nothing of Retail Plus is in this repository or downloaded for
 you; the installer is unpacked, never run, and everything is built on your
 machine from your copy. Windows only for now (`setup.sh` says so and exits).

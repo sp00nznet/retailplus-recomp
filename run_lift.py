@@ -32,7 +32,7 @@ import pefile                                              # noqa: E402
 WORK = os.path.join(_HERE, 'work')
 EXE = os.path.join(WORK, 'PLUSLITE.EXE')
 OUT = os.path.join(_HERE, 'src', 'recomp', 'gen')
-STAMP = 0x3FEFC097                                        # 2003-12-29, Retail Plus Lite (Tucows 341566)
+STAMP = 0x3FEFC097                                        # 2003-12-29, Retail Plus Lite
 
 
 def load_seeds(path):
